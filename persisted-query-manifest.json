@@ -1,0 +1,30 @@
+{
+  "format": "apollo-persisted-query-manifest",
+  "version": 1,
+  "operations": [
+    {
+      "id": "b625aaf902be9fa60dcb769ed6edb6c34feee73df2f8c2010dbcb7c064332420",
+      "name": "CreateReview",
+      "type": "mutation",
+      "body": "mutation CreateReview($upc: ID!, $id: ID!, $body: String) {\n  createReview(upc: $upc, id: $id, body: $body) {\n    ...ReviewItem\n    __typename\n  }\n}\n\nfragment ReviewItem on Review {\n  id\n  body\n  author {\n    ...UserBadge\n    __typename\n  }\n  __typename\n}\n\nfragment UserBadge on User {\n  id\n  name\n  username\n  __typename\n}"
+    },
+    {
+      "id": "c8a0018ac4002f81bb36e051c1a9c03284f62fc0b4e66e919dc7bdb0d6763906",
+      "name": "CurrentUser",
+      "type": "query",
+      "body": "query CurrentUser {\n  me {\n    ...UserBadge\n    __typename\n  }\n}\n\nfragment UserBadge on User {\n  id\n  name\n  username\n  __typename\n}"
+    },
+    {
+      "id": "8efc2189f8223078a89be22de96fddddde6991e9f3027e155eb8c3368664c515",
+      "name": "ProductWithReviews",
+      "type": "query",
+      "body": "query ProductWithReviews($first: Int) {\n  topProducts(first: $first) {\n    ...ProductDetail\n    __typename\n  }\n}\n\nfragment ProductCard on Product {\n  upc\n  name\n  price\n  inStock\n  __typename\n}\n\nfragment ProductDetail on Product {\n  ...ProductCard\n  weight\n  shippingEstimate\n  reviews {\n    ...ReviewItem\n    __typename\n  }\n  __typename\n}\n\nfragment ReviewItem on Review {\n  id\n  body\n  author {\n    ...UserBadge\n    __typename\n  }\n  __typename\n}\n\nfragment UserBadge on User {\n  id\n  name\n  username\n  __typename\n}"
+    },
+    {
+      "id": "3da4a1722e2c5878b5f6fc2763fbda53dcd34892bb5becf0b910ada5da66c024",
+      "name": "TopProducts",
+      "type": "query",
+      "body": "query TopProducts($first: Int) {\n  topProducts(first: $first) {\n    ...ProductCard\n    __typename\n  }\n}\n\nfragment ProductCard on Product {\n  upc\n  name\n  price\n  inStock\n  __typename\n}"
+    }
+  ]
+}

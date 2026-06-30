@@ -1,0 +1,27 @@
+{
+  "name": "persisted-query-manifest-example",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "codegen": "graphql-codegen --config codegen.ts",
+    "pq:generate": "npx generate-persisted-query-manifest",
+    "pq:publish": "rover persisted-queries publish $APOLLO_GRAPH_REF --manifest ./persisted-query-manifest.json",
+    "generate": "npm run codegen && npm run pq:generate"
+  },
+  "dependencies": {
+    "@apollo/client": "^3.11.0",
+    "@apollo/persisted-query-lists": "^1.0.0",
+    "graphql": "^16.9.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0"
+  },
+  "devDependencies": {
+    "@apollo/generate-persisted-query-manifest": "^1.0.0",
+    "@graphql-codegen/cli": "^5.0.0",
+    "@graphql-codegen/typescript": "^6.0.0",
+    "@graphql-codegen/typescript-operations": "^6.0.0",
+    "@graphql-codegen/typed-document-node": "^7.0.0",
+    "@types/react": "^18.3.0",
+    "typescript": "^5.5.0"
+  }
+}
